@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nheill Andrei M. Dublin - IT Student Portfolio</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: black;
+        }
+
+        /* GALAXY BACKGROUND */
+
+        .galaxy-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .galaxy-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .galaxy-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: -1;
+        }
+
+        /* GENERAL */
+
+        header,
+        main,
+        footer {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        header {
+            padding: 25px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .name-section {
+            flex: 1;
+        }
+
+        .name-section h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        .name-section p {
+            margin-top: 8px;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            color: #66ccff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 14px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: white;
+            background: rgba(102, 204, 255, 0.25);
+        }
+
+        /* SECTIONS */
+
+        section {
+            padding: 35px 0;
+        }
+
+        h2 {
+            font-size: 28px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #66ccff;
+        }
+
+        p {
+            line-height: 1.7;
+        }
+
+        /* ABOUT ME */
+
+        .about-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+        }
+
+        .profile-picture {
+            flex-shrink: 0;
+        }
+
+        .profile-picture img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 50%;
+            border: 3px solid white;
+            display: block;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        /* SKILLS */
+
+        .skills-list {
+            padding-left: 25px;
+        }
+
+        .skills-list li {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        /* PROJECTS */
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .project {
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.45);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            min-height: 320px;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 290px;
+            object-fit: contain;
+            display: block;
+            border-radius: 8px;
+        }
+
+        /* CONTACT */
+
+        .contact-list {
+            padding-left: 25px;
+        }
+
+        .contact-list li {
+            margin-bottom: 15px;
+        }
+
+        a {
+            color: #66ccff;
+        }
+
+        a:hover {
+            color: white;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 20px 0;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                width: 100%;
+            }
+
+            .about-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .about-text {
+                width: 100%;
+            }
+
+            .projects-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            header,
+            main,
+            footer {
+                width: 92%;
+            }
+
+            .name-section h1 {
+                font-size: 28px;
+            }
+
+            .name-section p {
+                font-size: 14px;
+            }
+
+            nav {
+                flex-direction: column;
+                width: 100%;
+                gap: 5px;
+            }
+
+            nav a {
+                width: 100%;
+                text-align: center;
+                background: rgba(0, 0, 0, 0.4);
+            }
+
+            section {
+                padding: 25px 0;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .profile-picture img {
+                width: 130px;
+                height: 130px;
+                object-position: center top;
+            }
+
+            .projects-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .project {
+                min-height: auto;
+            }
+
+            .project-image {
+                width: 100%;
+                height: auto;
+                max-height: 450px;
+                object-fit: contain;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- GALAXY BACKGROUND -->
+
+    <div class="galaxy-background">
+
+        <img
+            src="GALAXY.jpeg"
+            alt="Galaxy Background"
+        >
+
+    </div>
+
+    <div class="galaxy-overlay"></div>
+
+
+    <!-- HEADER -->
+
+    <header id="home">
+
+        <div class="header-container">
+
+            <div class="name-section">
+
+                <h1>Nheill Andrei M. Dublin</h1>
+
+                <p>
+                    <i>First-Year Information Technology Student</i>
+                </p>
+
+            </div>
+
+
+            <nav>
+
+                <a href="#home">
+                    Home
+                </a>
+
+                <a href="#about">
+                    About Me
+                </a>
+
+                <a href="#skills">
+                    Skills
+                </a>
+
+                <a href="#projects">
+                    Projects
+                </a>
+
+                <a href="#contact">
+                    Contact
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <hr>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+
+        <!-- ABOUT ME -->
+
+        <section id="about">
+
+            <h2>About Me</h2>
+
+            <div class="about-container">
+
+
+                <!-- PROFILE PICTURE -->
+
+                <div class="profile-picture">
+
+                    <img
+                        src="NHEILL 1X1.jpeg"
+                        alt="Nheill Andrei M. Dublin Profile Picture"
+                    >
+
+                </div>
+
+
+                <!-- ABOUT TEXT -->
+
+                <div class="about-text">
+
+                    <p>
+                        Hello! I am Nheill Andrei M. Dublin, a first-year
+                        Information Technology student with a passion for
+                        learning technology and developing my technical skills.
+                    </p>
+
+                    <p>
+                        I have basic knowledge of HTML, Microsoft Word,
+                        and Microsoft Excel. I am also interested in
+                        learning more about computers, programming,
+                        and other areas of Information Technology.
+                    </p>
+
+                    <p>
+                        I enjoy learning new things, working with others,
+                        solving problems, and improving my skills through
+                        hands-on experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <hr>
+
+
+        <!-- SKILLS -->
+
+        <section id="skills">
+
+            <h2>My Tech Skills</h2>
+
+            <ul class="skills-list">
+
+                <li>
+                    Basic HTML
+                </li>
+
+                <li>
+                    Basic Knowledge of Microsoft Word and Excel
+                </li>
+
+            </ul>
+
+
+            <h2>Soft Skills</h2>
+
+            <ul class="skills-list">
+
+                <li>
+                    Communication Skills
+                </li>
+
+                <li>
+                    Team Collaboration
+                </li>
+
+                <li>
+                    Time Management
+                </li>
+
+                <li>
+                    Ability to Work Under Pressure
+                </li>
+
+            </ul>
+
+        </section>
+
+        <hr>
+
+
+        <!-- PROJECTS -->
+
+        <section id="projects">
+
+            <h2>Featured Projects</h2>
+
+
+            <div class="projects-container">
+
+
+                <!-- PICTURE 1 -->
+
+                <div class="project">
+
+                    <img
+                        src="ACTIVITY.jpeg"
+                        alt="Activity"
+                        class="project-image"
+                    >
+
+                </div>
+
+
+                <!-- PICTURE 2 -->
+
+                <div class="project">
+
+                    <img
+                        src="SAMPLE RESUME.jpeg"
+                        alt="Sample Resume"
+                        class="project-image"
+                    >
+
+                </div>
+
+
+                <!-- PICTURE 3 -->
+
+                <div class="project">
+
+                    <img
+                        src="CODE.jpeg"
+                        alt="Code"
+                        class="project-image"
+                    >
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+        <hr>
+
+
+        <!-- CONTACT -->
+
+        <section id="contact">
+
+            <h2>Get In Touch</h2>
+
+            <p>
+                I am currently seeking opportunities to gain experience
+                and develop my skills as a first-year Information
+                Technology student. I am open to internships, part-time
+                opportunities, and collaborative projects. Feel free to
+                reach out via any of the channels below:
+            </p>
+
+            <ul class="contact-list">
+
+                <li>
+
+                    <strong>Email:</strong>
+
+                    <a href="mailto:dublinnheillandrei@gmail.com">
+                        dublinnheillandrei@gmail.com
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <strong>Phone Number:</strong>
+
+                    <a href="tel:09283104636">
+                        09283104636
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </section>
+
+    </main>
+
+    <hr>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <p>
+                &copy; 2026 Nheill Andrei M. Dublin.
+                Built using HTML & CSS.
+            </p>
+
+            <p>
+
+                <a href="#home">
+                    Back to Top
+                </a>
+
+            </p>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>
